@@ -13,6 +13,7 @@ export const AuthProvider = ({ children })=>{
 
     const [token, setToken] = useState(localStorage.getItem("token"));
     const [authUser, setAuthUser] = useState(null);
+    const [isCheckingAuth, setIsCheckingAuth] = useState(!!token);
     const [onlineUsers, setOnlineUsers] = useState([]);
     const [socket, setSocket] = useState(null);
 
@@ -26,6 +27,8 @@ export const AuthProvider = ({ children })=>{
             }
         } catch (error) {
             toast.error(error.message)
+        } finally {
+            setIsCheckingAuth(false)
         }
     }
 
@@ -94,13 +97,14 @@ const login = async (state, credentials)=>{
     useEffect(()=>{
         if(token){
             axios.defaults.headers.common["token"] = token;
+            checkAuth();
         }
-        checkAuth();
     },[])
 
     const value = {
         axios,
         authUser,
+        isCheckingAuth,
         onlineUsers,
         socket,
         login,

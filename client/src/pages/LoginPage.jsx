@@ -1,10 +1,13 @@
 import React, { useContext, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import assets from '../assets/assets'
 import { AuthContext } from '../../context/AuthContext'
 
 const LoginPage = () => {
 
-  const [currState, setCurrState] = useState("Sign up")
+  // The landing page links say which form to open first
+  const { state } = useLocation()
+  const [currState, setCurrState] = useState(state?.mode === "Login" ? "Login" : "Sign up")
   const [fullName, setFullName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -28,7 +31,7 @@ const LoginPage = () => {
     <div className='min-h-screen bg-cover bg-center flex items-center justify-center gap-8 sm:justify-evenly max-sm:flex-col backdrop-blur-2xl'>
 
       {/* -------- left -------- */}
-      <img src={assets.logo_big} alt="" className='w-[min(30vw,250px)]'/>
+      <Link to="/"><img src={assets.logo_big} alt="QuickChat home" className='w-[min(30vw,250px)]'/></Link>
 
       {/* -------- right -------- */}
 
